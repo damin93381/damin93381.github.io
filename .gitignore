@@ -9,6 +9,7 @@ public/
 _multiconfig.yml
 
 # Local Hexo and test output
+source/_drafts/
 .hexo/
 .cache/
 coverage/

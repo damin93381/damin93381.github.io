@@ -2,6 +2,10 @@
  * Yuyuko palette: research blue + Yuyuko violet.
  * Loaded after the Reimu stylesheet so the semantic tokens win in both modes.
  */
+#footer-info > div:has(#busuanzi_value_site_pv:empty, #busuanzi_value_site_uv:empty) {
+  display: none;
+}
+
 :root {
   --color-link: #1d4ed8;
   --color-border: #c6d7f5;

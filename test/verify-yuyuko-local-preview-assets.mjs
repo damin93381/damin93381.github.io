@@ -93,14 +93,21 @@ for (const source of [
   );
 }
 
-const cardCoverSources = [...homepage.matchAll(
-  /<div class="post-cover[^>]*>\s*<img data-src="([^"]+)"/g,
-)].map((match) => match[1]);
-assert.equal(cardCoverSources.length, 1, "homepage must render the current post cover");
-assert.ok(
-  cardCoverSources.every((source) => source === "/covers/yuyuko-cover.webp"),
-  "homepage cards must consistently use the selected local Yuyuko cover",
-);
+const cards = homepage.split('<div class="post-wrapper">').slice(1);
+assert.ok(cards.length > 0, "homepage must list posts");
+for (const card of cards) {
+  const covers = [...card.matchAll(
+    /<div class="post-cover[^>]*>\s*<img data-src="([^"]+)"/g,
+  )];
+  assert.equal(covers.length, 1, "each homepage card must have exactly one cover");
+  assert.equal(covers[0][1], "/covers/yuyuko-cover.webp", "unexpected homepage cover");
+}
+
+assert.match(homepage, /<script [^>]*src="\/js\/site-stats\.js"/);
+assert.ok(existsSync("public/js/site-stats.js"));
+for (const id of ["site_pv", "site_uv"]) {
+  assert.ok(homepage.includes(`id="busuanzi_value_${id}"`), `missing footer ${id}`);
+}
 assert.doesNotMatch(
   homepage,
   /d-sketon\.top\/img\/_backwebp\/bg1\.webp/,
@@ -166,16 +173,17 @@ assert.match(
   /top:\n(?:[^\n]*\n)*?  icon:\n    url: "\.\.\/images\/yuyuko-balance\.svg"[^\n]*\n    rotate: true\n    mask: false/,
   "top control must use the unmasked rotating balance icon",
 );
-assert.match(
-  themeConfig,
-  /reimu_cursor:\n  enable: true\n  cursor:\n    default: \.\.\/images\/cursor\/yuyuko-default\.cur[^\n]*\n    pointer: \.\.\/images\/cursor\/yuyuko-pointer\.cur\n    text: \.\.\/images\/cursor\/yuyuko-default\.cur/,
-  "cursor roles must use the intended local cursor files",
-);
+for (const file of ["sakura-arrow.svg", "sakura-link.svg"]) {
+  const content = readFileSync(`public/images/${file}`);
+  assert.deepEqual(content, readFileSync(`source/images/${file}`));
+  const { width, height } = await sharp(content).metadata();
+  assert.ok(width > 0 && width <= 32 && height > 0 && height <= 32, file);
+}
 
 for (const [mapping, expected] of [
-  ["--cursor-default", 'url("../images/cursor/yuyuko-default.cur"), auto'],
-  ["--cursor-pointer", 'url("../images/cursor/yuyuko-pointer.cur"), pointer'],
-  ["--cursor-text", 'url("../images/cursor/yuyuko-default.cur"), text'],
+  ["--cursor-default", 'url("../images/sakura-arrow.svg"), auto'],
+  ["--cursor-pointer", 'url("../images/sakura-link.svg"), pointer'],
+  ["--cursor-text", 'url("../images/sakura-arrow.svg"), text'],
   ["--footer-icon", 'url("../images/yuyuko-sakura-balance.svg")'],
   ["--top-icon", 'url("../images/yuyuko-balance.svg")'],
 ]) {

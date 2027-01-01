@@ -186,9 +186,9 @@ anchor_icon: # default use '#' icon, you can use a hexadecimal representation of
 reimu_cursor:
   enable: true
   cursor:
-    default: ../images/cursor/yuyuko-default.cur # this path is relative to the css/style.css, so it needs to go up one level to reach the images folder
-    pointer: ../images/cursor/yuyuko-pointer.cur
-    text: ../images/cursor/yuyuko-default.cur
+    default: ../images/sakura-arrow.svg
+    pointer: ../images/sakura-link.svg
+    text: ../images/sakura-arrow.svg
 
 # set to false to enable fontawesome
 icon_font: 4552607_ex15nbittbh
@@ -816,9 +816,8 @@ vendor:
     gitalk:
       src: webcache|gitalk@1.8.0/dist/gitalk.min.js
       integrity: sha384-kspnZUWBoSWwoJHa0hBCXYbHGbhvU/lcEH5O8eVbSDhbPwsiVUTp/aGX/z/5EuMA
-    busuanzi:
-      src: webcache|busuanzi@2.3.0/bsz.pure.mini.js
-      integrity: sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S
+    # Keep Reimu's footer markup and load the same-origin Vercount client.
+    busuanzi: /js/site-stats.js
     algolia:
       src: webcache|algoliasearch@4.17.1/dist/algoliasearch-lite.umd.js
       integrity: sha384-xvLS0jfKuoREs7pqkRI/OI8GcqohO5S+jQz7ZBtQXnsXmD+9jDOOY4cL6dCPzlrk
