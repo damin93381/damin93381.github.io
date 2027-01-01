@@ -12,4 +12,4 @@
 | 全站横幅（桌面、移动） | `source/images/yuyuko-banner.webp`、`source/images/yuyuko-banner-mobile.webp`        | [Pixiv 作品 127200026](https://www.pixiv.net/artworks/127200026) | [zzz](https://www.pixiv.net/users/18718489)                                     | 由原图裁切为横幅     |
 | 默认文章封面           | `source/_data/covers/yuyuko-cover.webp`                                              | [Pixiv 作品 92462879](https://www.pixiv.net/artworks/92462879)    | [KiTA]([www.pixiv.net/users/1922517](https://www.pixiv.net/users/1922517))      |                      |
 | 404 页面背景           | `source/images/reimu.png`                                                            | [Pixiv 作品 108644218](https://www.pixiv.net/artworks/108644218)  | [shirokuro]([www.pixiv.net/users/7469056](https://www.pixiv.net/users/7469056)) |                      |
-| 自定义鼠标指针 | `source/images/sakura-arrow.svg`、`source/images/sakura-link.svg` | 本站自制 | damin93381 | 紫蓝色箭头与樱花，分别用于普通和链接状态 |
+| 自定义鼠标指针 | `source/images/yuyuko-default.png`、`source/images/yuyuko-pointer.png` | [BOOTH 商品 6720176](https://booth.pm/ja/items/6720176) | [夜夢](https://pixiv-yorumu.booth.pm/) | 原光标按 32 × 32 像素转为透明 PNG，用于普通、文本和链接状态。 |

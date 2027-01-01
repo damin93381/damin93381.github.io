@@ -186,9 +186,9 @@ anchor_icon: # default use '#' icon, you can use a hexadecimal representation of
 reimu_cursor:
   enable: true
   cursor:
-    default: ../images/sakura-arrow.svg
-    pointer: ../images/sakura-link.svg
-    text: ../images/sakura-arrow.svg
+    default: ../images/yuyuko-default.png
+    pointer: ../images/yuyuko-pointer.png
+    text: ../images/yuyuko-default.png
 
 # set to false to enable fontawesome
 icon_font: 4552607_ex15nbittbh

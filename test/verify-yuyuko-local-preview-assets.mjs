@@ -173,17 +173,19 @@ assert.match(
   /top:\n(?:[^\n]*\n)*?  icon:\n    url: "\.\.\/images\/yuyuko-balance\.svg"[^\n]*\n    rotate: true\n    mask: false/,
   "top control must use the unmasked rotating balance icon",
 );
-for (const file of ["sakura-arrow.svg", "sakura-link.svg"]) {
+for (const file of ["yuyuko-default.png", "yuyuko-pointer.png"]) {
   const content = readFileSync(`public/images/${file}`);
   assert.deepEqual(content, readFileSync(`source/images/${file}`));
-  const { width, height } = await sharp(content).metadata();
-  assert.ok(width > 0 && width <= 32 && height > 0 && height <= 32, file);
+  const { format, width, height, hasAlpha } = await sharp(content).metadata();
+  assert.deepEqual([format, width, height, hasAlpha], ["png", 32, 32, true], file);
+  const alpha = await sharp(content).extractChannel("alpha").raw().toBuffer();
+  assert.ok(alpha.includes(0) && alpha.includes(255), file + " must have transparent and visible pixels");
 }
 
 for (const [mapping, expected] of [
-  ["--cursor-default", 'url("../images/sakura-arrow.svg"), auto'],
-  ["--cursor-pointer", 'url("../images/sakura-link.svg"), pointer'],
-  ["--cursor-text", 'url("../images/sakura-arrow.svg"), text'],
+  ["--cursor-default", 'url("../images/yuyuko-default.png"), auto'],
+  ["--cursor-pointer", 'url("../images/yuyuko-pointer.png"), pointer'],
+  ["--cursor-text", 'url("../images/yuyuko-default.png"), text'],
   ["--footer-icon", 'url("../images/yuyuko-sakura-balance.svg")'],
   ["--top-icon", 'url("../images/yuyuko-balance.svg")'],
 ]) {
