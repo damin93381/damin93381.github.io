@@ -34,3 +34,25 @@
   --color-default: #d7daee;
   --color-archive-year: #aab3d6;
 }
+
+/* Keep both dates readable when the article is viewed in a narrow pane. */
+.article-date {
+  flex-wrap: wrap;
+}
+
+.article-date-link {
+  white-space: nowrap;
+}
+
+.post-meta:has(time) {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.post-meta:has(time) span {
+  margin: 0;
+}
+
+.post-meta:has(time) > span > span {
+  margin-right: 6px;
+}

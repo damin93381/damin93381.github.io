@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0  # Article revision times come from Git history.
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
